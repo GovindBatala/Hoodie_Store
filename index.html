@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOODIE 4U® | OFFICIAL</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Inter:wght@300;400;600;900&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #ffffff; color: #111111; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        .luxury-font { font-family: 'Syncopate', sans-serif; text-transform: uppercase; letter-spacing: 0.7em; }
+        
+        .side-panel {
+            position: fixed; top: 0; right: -100%; width: 450px; height: 100%;
+            background: #ffffff; z-index: 1000; transition: 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+            padding: 40px; border-left: 1px solid rgba(0,0,0,0.05); overflow-y: auto;
+        }
+        .side-panel.active { right: 0; }
+        .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); backdrop-filter: blur(8px); display: none; z-index: 900; }
+        .overlay.active { display: block; }
+
+        nav { position: absolute; top: 0; left: 0; width: 100%; z-index: 50; padding: 2.5rem; display: flex; justify-content: space-between; align-items: center; }
+        
+        .nav-link-black { 
+            color:black; 
+            font-weight: 900; 
+            text-transform: uppercase; 
+            font-size: 16px; 
+            border-bottom: 3px slategray black; 
+            padding-bottom: 2px; 
+            transition: opacity 0.3s;
+        }
+        .nav-link-black:hover { opacity: 0.6; }
+
+        .h4u-table-row { display: grid; grid-template-columns: 240px 1fr 1fr 120px; padding: 30px 0; border-bottom: 1px solid rgba(0,0,0,0.05); align-items: center; }
+        
+        /* ZOOM EFFECT ON HOVER */
+        .img-container { 
+            overflow: hidden; 
+            border-radius: 2px; 
+            background: #f7f7f7; 
+            width: 180px; 
+            height:210px; 
+        }
+        .img-container img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1); 
+        }
+        .img-container:hover img { 
+            transform: scale(1.15); 
+        }
+
+        .size-btn { border: 1px solid rgba(0,0,0,0.1); padding: 6px 14px; font-size: 11px; margin-right: 5px; transition: 0.2s; background: transparent; cursor: pointer; font-weight: 600; }
+        .size-btn.active-size { background: #000 !important; color: #fff !important; border-color: #000 !important; }
+
+        .checkout-btn { background: #111; color: #fff; width: 100%; padding: 18px; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; font-size: 12px; margin-top: 20px; }
+        
+        input, select { width: 100%; padding: 12px; border: 1px solid #eee; margin-bottom: 15px; font-size: 13px; outline: none; }
+        input:focus { border-color: #000; }
+        .shipping-method { display: flex; justify-content: space-between; padding: 15px; border: 1px solid #eee; margin-bottom: 10px; cursor: pointer; transition: 0.3s; }
+        .shipping-method.selected { border-color: #000; background: #f9f9f9; }
+    </style>
+</head>
+<body>
+
+    <div id="overlay" class="overlay" onclick="closeAll()"></div>
+
+    <nav>
+        <button onclick="toggleMenu('sideMenu')" class="nav-link-black">Menu</button>
+        <div class="luxury-font text-3xl tracking-[0.6em] font-bold text-black text-center">HOODIE 4U</div>
+        <button onclick="toggleMenu('sideCart')" class="nav-link-black">Bag [<span id="cart-count">0</span>]</button>
+    </nav>
+
+    <div id="sideMenu" class="side-panel">
+        <button onclick="closeAll()" class="text-[10px] luxury-font mb-12 text-black font-bold underline">Close X</button>
+        <div class="flex flex-col space-y-8 luxury-font text-xl text-black">
+            <a href="javascript:void(0)" onclick="closeAll()">Shop All</a>
+            <a href="javascript:void(0)" onclick="toggleMenu('sideSizeChart')">Size Chart</a>
+            <a href="javascript:void(0)" onclick="toggleMenu('sideShippingInfo')">Shipping Policy</a>
+        </div>
+    </div>
+
+    <div id="sideShippingInfo" class="side-panel">
+        <button onclick="toggleMenu('sideMenu')" class="text-[10px] luxury-font mb-12 text-black font-bold">← Back</button>
+        <h2 class="luxury-font text-lg mb-6 text-black">Policy</h2>
+        <p class="text-sm leading-relaxed opacity-70">Worldwide express shipping. Items dispatched within 48 hours.</p>
+    </div>
+
+    <div id="sideSizeChart" class="side-panel">
+        <button onclick="toggleMenu('sideMenu')" class="text-[10px] luxury-font mb-12 text-black font-bold">← Back</button>
+        <h2 class="luxury-font text-lg mb-8 text-black text-center">Size Guide</h2>
+        <table class="w-full text-center text-xs border">
+            <tr class="bg-gray-50"><th class="p-2 border">Size</th><th class="p-2 border">Chest</th><th class="p-2 border">Length</th></tr>
+            <tr><td class="p-2 border font-bold">S</td><td class="p-2 border">118cm</td><td class="p-2 border">68cm</td></tr>
+            <tr><td class="p-2 border font-bold">M</td><td class="p-2 border">124cm</td><td class="p-2 border">71cm</td></tr>
+            <tr><td class="p-2 border font-bold">L</td><td class="p-2 border">130cm</td><td class="p-2 border">74cm</td></tr>
+            <tr><td class="p-2 border font-bold">XL</td><td class="p-2 border">136cm</td><td class="p-2 border">77cm</td></tr>
+        </table>
+    </div>
+
+    <div id="sideCart" class="side-panel flex flex-col">
+        <div class="flex justify-between items-center mb-10">
+            <h2 class="luxury-font text-sm text-black">Your Bag</h2>
+            <button onclick="closeAll()" class="text-[10px] luxury-font text-black font-bold">Close X</button>
+        </div>
+        <div id="cart-items" class="flex-grow overflow-y-auto space-y-6">
+            <p class="text-xs opacity-40 italic text-center py-20 text-black">Your bag is empty.</p>
+        </div>
+        <div id="cart-footer" class="hidden border-t border-black/10 pt-6">
+            <div class="flex justify-between text-sm luxury-font mb-4 text-black">
+                <span>Subtotal</span><span id="cart-total">$0.00</span>
+            </div>
+            <button class="checkout-btn" onclick="toggleMenu('sideCheckout')">Proceed to Shipping</button>
+        </div>
+    </div>
+
+    <div id="sideCheckout" class="side-panel">
+        <button onclick="toggleMenu('sideCart')" class="text-[10px] luxury-font mb-8 text-black font-bold">← Back to Bag</button>
+        <h2 class="luxury-font text-lg mb-6 text-black">Shipping</h2>
+        <form id="shipping-form" onsubmit="processOrder(event)">
+            <input type="text" placeholder="Full Name" required>
+            <input type="email" placeholder="Email Address" required>
+            <input type="text" placeholder="Street Address" required>
+            <div class="grid grid-cols-2 gap-2">
+                <input type="text" placeholder="City" required>
+                <input type="text" placeholder="Zip Code">
+            </div>
+            <select required>
+                <option value="">Country</option>
+                <option value="US">United States</option><option value="UK">United Kingdom</option>
+                <option value="EU">Europe</option><option value="AS">Asia</option>
+            </select>
+            <h3 class="luxury-font text-[10px] mt-4 mb-3 text-gray-400">Shipping Method</h3>
+            <div class="shipping-method selected" id="std-ship" onclick="setShipping(15, 'std-ship')">
+                <span class="text-xs font-bold">Standard (5-10 Days)</span><span class="text-xs">$15.00</span>
+            </div>
+            <div class="shipping-method" id="exp-ship" onclick="setShipping(35, 'exp-ship')">
+                <span class="text-xs font-bold">Priority (2-3 Days)</span><span class="text-xs">$35.00</span>
+            </div>
+            <div class="mt-8 border-t pt-4">
+                <div class="flex justify-between text-xs opacity-60 mb-2"><span>Subtotal</span><span id="summary-subtotal">$0.00</span></div>
+                <div class="flex justify-between text-xs opacity-60 mb-2"><span>Shipping</span><span id="summary-shipping">$15.00</span></div>
+                <div class="flex justify-between text-sm font-bold luxury-font"><span>Total</span><span id="summary-total">$0.00</span></div>
+            </div>
+            <button type="submit" class="checkout-btn mt-6">Complete Order</button>
+        </form>
+    </div>
+
+    <header class="h-screen w-full flex flex-col justify-center items-center relative overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://pindonapparel.com/wp-content/uploads/2024/02/0_3-3.webp" class="w-full h-full object-cover opacity-80">
+        </div>
+        <h1 class="luxury-font text-5xl md:text-8xl mb-4 relative z-10 text-black">Archive</h1>
+    </header>
+
+    <section class="py-24 px-10 max-w-7xl mx-auto bg-white">
+        <div id="product-list"></div>
+    </section>
+
+    <script>
+        const products = [
+            { id: 1, name: "Smoke White", price: 120, tag: "NEW", img: "https://tse4.mm.bing.net/th/id/OIP.GfEHw8nk9lWYaVm7jzWviwAAAA?rs=1&pid=ImgDetMain&o=7&rm=3" },
+            { id: 2, name: "Darkie Black", price: 145, tag: "LIMITED", img: "https://img.joomcdn.net/a8fddac95f7a430feb666ec5ca2afad50d69d252_original.jpeg" },
+            { id: 3, name: "Dark Brown", price: 110, tag: "ECO", img: "https://tse1.mm.bing.net/th/id/OIP.6vtv_Wf_XGTDgJEhRi3CTgHaHa?w=1440&h=1440&rs=1&pid=ImgDetMain&o=7&rm=3" },
+            { id: 4, name: "Cobalt Blue", price: 130, tag: "TRENDING", img: "https://cdn.clothbase.com/uploads/5ffc1713-ed70-43e0-8696-f90c094bca5e/clothbase_jordan_fz0581-480_0312766_1722089716905.jpg" },
+            { id: 5, name: "Volcanic Red", price: 125, tag: "ESSENTIAL", img: "https://img.ltwebstatic.com/images3_pi/2021/07/26/1627293654fd8e342562940fb8d6a442502bf77ec6_thumbnail_405x552.jpg" },
+            { id: 6, name: "Green Grassy", price: 115, tag: "ARCHIVE", img: "https://th.bing.com/th/id/R.39f35bee8140941a08616938cde7567b?rik=%2b%2beYi80%2fSxtudg&riu=http%3a%2f%2flacetos.com%2fcdn%2fshop%2ffiles%2fgreenlacetoshoodies.png%3fv%3d1707240764&ehk=1NKb49XWszfLk7VtF2mLslNhVuNtcGJgxWlucJ6okE4%3d&risl=&pid=ImgRaw&r=0" },
+            { id: 8, name: "Fully Printed", price: 150, tag: "ULTRA", img: "https://store.tomorrowland.com/cdn/shop/files/od_dn_hd_bundle_97ef13ea-5020-4b36-8d2f-28ea01099ddf.png?v=1683831927&width=1100" }
+        ];
+
+        let cart = [];
+        let selectedSizes = {};
+        let shippingCost = 15;
+
+        const productList = document.getElementById('product-list');
+        products.forEach(p => {
+            productList.innerHTML += `
+                <div class="h4u-table-row">
+                    <div class="img-container"><img src="${p.img}"></div>
+                    <div>
+                        <h3 class="luxury-font text-sm mb-2 text-black font-bold">${p.name}</h3>
+                        <span class="text-[9px] border border-black/10 px-2 py-1 opacity-50 font-bold">${p.tag}</span>
+                    </div>
+                    <div id="sizes-${p.id}">
+                        ${['S','M','L','XL'].map(sz => `<button class="size-btn" onclick="selectSize(${p.id}, '${sz}', this)">${sz}</button>`).join('')}
+                    </div>
+                    <div class="flex flex-col items-end">
+                        <span class="luxury-font text-xs mb-4">$${p.price}</span>
+                        <button onclick="addToCart(${p.id})" class="text-[9px] border border-black px-4 py-2 hover:bg-black hover:text-white transition uppercase font-bold">Add</button>
+                    </div>
+                </div>`;
+        });
+
+        function toggleMenu(id) { 
+            document.querySelectorAll('.side-panel').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active'); 
+            document.getElementById('overlay').classList.add('active'); 
+            if(id === 'sideCheckout') updateSummary();
+        }
+
+        function closeAll() { 
+            document.querySelectorAll('.side-panel').forEach(p => p.classList.remove('active'));
+            document.getElementById('overlay').classList.remove('active'); 
+        }
+
+        function selectSize(id, size, btn) {
+            selectedSizes[id] = size;
+            btn.parentElement.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active-size'));
+            btn.classList.add('active-size');
+        }
+
+        function addToCart(id) {
+            if (!selectedSizes[id]) { alert("Pick a size."); return; }
+            const p = products.find(x => x.id === id);
+            cart.push({ ...p, size: selectedSizes[id] });
+            renderCart();
+            toggleMenu('sideCart');
+        }
+
+        function renderCart() {
+            const list = document.getElementById('cart-items');
+            document.getElementById('cart-count').innerText = cart.length;
+            if (cart.length === 0) {
+                list.innerHTML = '<p class="text-xs opacity-40 italic text-center py-20 text-black">Your bag is empty.</p>';
+                document.getElementById('cart-footer').classList.add('hidden');
+            } else {
+                document.getElementById('cart-footer').classList.remove('hidden');
+                let total = 0;
+                list.innerHTML = cart.map((item, i) => {
+                    total += item.price;
+                    return `<div class="flex space-x-4 border-b pb-4">
+                        <img src="${item.img}" class="w-12 h-16 object-cover bg-gray-100">
+                        <div class="flex-grow">
+                            <div class="flex justify-between text-xs font-bold uppercase"><span>${item.name}</span><button onclick="cart.splice(${i},1);renderCart()" class="text-red-500">X</button></div>
+                            <p class="text-[10px] opacity-40 mt-1">Size: ${item.size} — $${item.price}.00</p>
+                        </div>
+                    </div>`;
+                }).join('');
+                document.getElementById('cart-total').innerText = `$${total}.00`;
+            }
+        }
+
+        function setShipping(cost, id) {
+            shippingCost = cost;
+            document.querySelectorAll('.shipping-method').forEach(m => m.classList.remove('selected'));
+            document.getElementById(id).classList.add('selected');
+            updateSummary();
+        }
+
+        function updateSummary() {
+            let subtotal = cart.reduce((acc, item) => acc + item.price, 0);
+            document.getElementById('summary-subtotal').innerText = `$${subtotal}.00`;
+            document.getElementById('summary-shipping').innerText = `$${shippingCost}.00`;
+            document.getElementById('summary-total').innerText = `$${subtotal + shippingCost}.00`;
+        }
+
+        function processOrder(e) {
+            e.preventDefault();
+            alert("ORDER CONFIRMED!\n\nA tracking number will be sent to your email shortly.");
+            cart = []; renderCart(); closeAll();
+        }
+    </script>
+    </body>
+    </html>
