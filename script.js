@@ -1,7 +1,7 @@
 const products = [
-    { id: 1, name: "Smoke White", price: 120, tag: "NEW", img: "https://tse4.mm.bing.net/th/id/OIP.GfEHw8nk9lWYaVm7jzWviwAAAA?rs=1&pid=ImgDetMain&o=7&rm=3" },
+    { id: 1, name: "Smoke White", price: 120, tag: "NEW", img: "https://i.etsystatic.com/37232207/r/il/6bdd31/4361326217/il_fullxfull.4361326217_fmma.jpg" },
     { id: 2, name: "Darkie Black", price: 145, tag: "LIMITED", img: "https://img.joomcdn.net/a8fddac95f7a430feb666ec5ca2afad50d69d252_original.jpeg" },
-    { id: 3, name: "Dark Brown", price: 110, tag: "ECO", img: "https://tse1.mm.bing.net/th/id/OIP.6vtv_Wf_XGTDgJEhRi3CTgHaHa?w=1440&h=1440&rs=1&pid=ImgDetMain&o=7&rm=3" },
+    { id: 3, name: "Dark Brown", price: 110, tag: "ECO", img: "https://static-01.daraz.com.np/p/1055d240904ada0a54c666ac3390bba9.jpg" },
     { id: 4, name: "Cobalt Blue", price: 130, tag: "TRENDING", img: "https://cdn.clothbase.com/uploads/5ffc1713-ed70-43e0-8696-f90c094bca5e/clothbase_jordan_fz0581-480_0312766_1722089716905.jpg" },
     { id: 5, name: "Volcanic Red", price: 125, tag: "ESSENTIAL", img: "https://img.ltwebstatic.com/images3_pi/2021/07/26/1627293654fd8e342562940fb8d6a442502bf77ec6_thumbnail_405x552.jpg" },
     { id: 6, name: "Green Grassy", price: 115, tag: "ARCHIVE", img: "https://th.bing.com/th/id/R.39f35bee8140941a08616938cde7567b?rik=%2b%2beYi80%2fSxtudg&riu=http%3a%2f%2flacetos.com%2fcdn%2fshop%2ffiles%2fgreenlacetoshoodies.png%3fv%3d1707240764&ehk=1NKb49XWszfLk7VtF2mLslNhVuNtcGJgxWlucJ6okE4%3d&risl=&pid=ImgRaw&r=0" },
